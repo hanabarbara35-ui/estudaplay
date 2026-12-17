@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4ff;
+    color: #333333;
+}
+
+header {
+    background: linear-gradient(135deg, #7047d7, #a855f7);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 0 0 35px 35px;
+}
+
+header h1 {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ffdf59;
+}
+
+header p {
+    font-size: 21px;
+    color: white;
+}
+
+
+/* Animações do cabeçalho */
+
+header {
+    background: linear-gradient(
+        120deg,
+        #7047d7,
+        #a855f7,
+        #ec4899,
+        #7047d7
+    );
+
+    background-size: 300% 300%;
+    animation: fundoAnimado 8s ease infinite;
+}
+
+header h1 {
+    animation: aparecerTitulo 1s ease-out,
+               flutuar 3s ease-in-out 1s infinite;
+}
+
+header p {
+    animation: aparecerTexto 1.5s ease-out;
+}
+
+/* Movimento das cores */
+@keyframes fundoAnimado {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Título entrando na tela */
+@keyframes aparecerTitulo {
+    from {
+        opacity: 0;
+        transform: scale(0.3) rotate(-10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* Título flutuando */
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Texto aparecendo */
+@keyframes aparecerTexto {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Organização do conteúdo */
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+/* Cartões das seções */
+section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(80, 60, 150, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: entrarCartao 0.8s ease both;
+}
+
+/* Efeito ao passar o mouse */
+section:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 15px 30px rgba(100, 70, 180, 0.2);
+}
+
+/* Títulos coloridos */
+section h2 {
+    color: #7047d7;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+/* Textos */
+section p,
+section li {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Espaçamento das listas */
+section ul {
+    padding-left: 25px;
+}
+
+/* Animação de entrada */
+@keyframes entrarCartao {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Cores diferentes para os cartões */
+
+section:nth-child(1) {
+    border-left: 8px solid #ffb938;
+    background: #fff9e9;
+}
+
+section:nth-child(2) {
+    border-left: 8px solid #35c99a;
+    background: #edfff7;
+}
+
+section:nth-child(3) {
+    border-left: 8px solid #ed75b5;
+    background: #fff0f8;
+}
+
+/* Efeito nos títulos */
+section h2 {
+    transition: transform 0.3s ease;
+}
+
+section:hover h2 {
+    transform: translateX(8px);
+}
